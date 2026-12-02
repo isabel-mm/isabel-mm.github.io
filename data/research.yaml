@@ -39,7 +39,7 @@ sections:
 
   - id: moyano2027rilce
     type: paper
-    year: 2026
+    year: 2027
     status: in_press
     authors: Moyano Moreno, Isabel
     title: 'Extracción automática de terminología lingüística basada en un modelo de Reconocimiento de Entidades Nombradas (NER)'
