@@ -72,11 +72,29 @@ hideTitle: true
 
 <div class="edu-item">
   <div class="edu-header">
+    <h2 class="edu-degree">Docente – Traducción automática</h2>
+    <span class="edu-year">2026</span>
+  </div>
+  <p class="edu-institution">ISTRAD (Instituto Superior de Técnicas y Organización de la Documentación)</p>
+  <p class="edu-thesis">Seminario sobre traducción automática y sistemas de traducción automática neuronal (TAN): extracción terminológica, control de calidad y aplicación de guías de estilo en contenidos traducidos.</p>
+</div>
+
+<div class="edu-item">
+  <div class="edu-header">
     <h2 class="edu-degree">Lingüista</h2>
     <span class="edu-year">Ene 2022 – Jul 2022</span>
   </div>
   <p class="edu-institution">Redflag Artificial Intelligence Inc.</p>
   <p class="edu-thesis">Experiencia profesional en Lingüística Computacional en empresa internacional de IA: consultoría lingüística, anotación de corpus, análisis de patrones lingüísticos y diseño de sistemas de PLN.</p>
+</div>
+
+<div class="edu-item">
+  <div class="edu-header">
+    <h2 class="edu-degree">Consultora lingüística</h2>
+    <span class="edu-year">Nov 2019 – Feb 2020</span>
+  </div>
+  <p class="edu-institution">Applied Linguistics Research Institute</p>
+  <p class="edu-thesis">Edición y evaluación de textos (corrección gramatical, coherencia de estilo y precisión terminológica) y elaboración de informes y recomendaciones lingüísticas.</p>
 </div>
 
 </div>

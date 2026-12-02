@@ -71,11 +71,29 @@ hideTitle: true
 
 <div class="edu-item">
   <div class="edu-header">
+    <h2 class="edu-degree">Instructor – Machine Translation</h2>
+    <span class="edu-year">2026</span>
+  </div>
+  <p class="edu-institution">ISTRAD (Instituto Superior de Técnicas y Organización de la Documentación)</p>
+  <p class="edu-thesis">Seminar on machine translation and neural machine translation (NMT) systems, covering terminology extraction, QA practices and style guide implementation for translated content.</p>
+</div>
+
+<div class="edu-item">
+  <div class="edu-header">
     <h2 class="edu-degree">Linguist</h2>
     <span class="edu-year">Jan 2022 – Jul 2022</span>
   </div>
   <p class="edu-institution">Redflag Artificial Intelligence Inc.</p>
   <p class="edu-thesis">Professional experience in Computational Linguistics at an international AI company: linguistic consulting, corpus annotation, linguistic pattern analysis, and collaboration in NLP system design.</p>
+</div>
+
+<div class="edu-item">
+  <div class="edu-header">
+    <h2 class="edu-degree">Linguistic Consultant</h2>
+    <span class="edu-year">Nov 2019 – Feb 2020</span>
+  </div>
+  <p class="edu-institution">Applied Linguistics Research Institute</p>
+  <p class="edu-thesis">Edited and evaluated texts for grammatical accuracy, style consistency and terminological precision; produced written recommendations and quality-oriented linguistic assessments.</p>
 </div>
 
 </div>
