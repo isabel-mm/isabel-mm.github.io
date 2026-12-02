@@ -319,3 +319,5 @@ main { display: block; }
 .fig.real img[src*="pragmalinguistica"] { object-position: left top; }
 .fig.real img[src*="ijimai"] { object-position: center; object-fit: contain; background: #fff; }
 .page-body .sec-h .count { margin-left: auto; }
+.go.soon { background: var(--accent-soft); color: var(--accent-ink); cursor: default; font-family: var(--mono); font-size: .75rem; }
+.go.soon:hover { background: var(--accent-soft); gap: .4rem; }

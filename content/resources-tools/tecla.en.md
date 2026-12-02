@@ -7,4 +7,5 @@ link: "https://isabel-mm.github.io/TECLA/"
 weight: 1
 label: "tool · python"
 preview_kind: terminal
+soon: true
 ---

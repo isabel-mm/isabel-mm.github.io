@@ -7,4 +7,5 @@ link: "https://isabel-mm.github.io/GLiCor/"
 weight: 2
 label: "glossary · es/en"
 preview_kind: glossary
+soon: true
 ---

@@ -2,7 +2,7 @@
 {{- $es := eq site.Language.Lang "es" }}
 {{- $host := "" }}{{ with .Params.link }}{{ $host = replaceRE `^https?://` "" . | strings.TrimSuffix "/" }}{{ end }}
 <article class="slide">
-  <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>{{ if eq .Params.preview_kind "terminal" }}terminal — {{ lower .Title }}{{ else }}{{ $host }}{{ end }}</span></div>
+  <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>{{ if eq .Params.preview_kind "terminal" }}terminal — {{ lower .Title }}{{ else if not .Params.soon }}{{ $host }}{{ else }}{{ lower .Title }}{{ end }}</span></div>
     {{- if eq .Params.preview_kind "terminal" }}
     <div class="term" aria-hidden="true">
       <span class="ln"><span class="p">$</span> {{ lower .Title }}</span>
@@ -25,6 +25,7 @@
     <h3>{{ .Title }}</h3>
     {{- with .Params.description }}<p>{{ . }}</p>{{ end }}
     {{- with .Params.label }}<div class="tags"><span>{{ . }}</span></div>{{ end }}
-    {{- with .Params.link }}<a class="go" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "open" }} →</a>{{ end }}
+    {{- if .Params.soon }}<span class="go soon">{{ i18n "soon" }}</span>
+    {{- else }}{{ with .Params.link }}<a class="go" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "open" }} →</a>{{ end }}{{ end }}
   </div>
 </article>

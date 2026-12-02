@@ -1,5 +1,5 @@
 baseURL: "https://isabel-mm.github.io/"
-defaultContentLanguage: en
+defaultContentLanguage: es
 defaultContentLanguageInSubdir: false
 title: "Isabel Moyano-Moreno"
 enableRobotsTXT: true
@@ -11,7 +11,7 @@ languages:
   en:
     languageCode: "en"
     languageName: "EN"
-    weight: 1
+    weight: 2
     params:
       description: "Lecturer in General Linguistics at the University of Cádiz. Language technologies, computational terminology, stylometry and corpus linguistics."
     menus:
@@ -25,7 +25,7 @@ languages:
   es:
     languageCode: "es"
     languageName: "ES"
-    weight: 2
+    weight: 1
     params:
       description: "Profesora de Lingüística General en la Universidad de Cádiz. Tecnologías del lenguaje, terminología computacional, estilometría y lingüística de corpus."
     menus:
