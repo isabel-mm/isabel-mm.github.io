@@ -6,7 +6,8 @@ sections:
 
   - id: moyano2027IAA
     type: paper
-    year: accepted, 2027
+    year: 2027
+    status: accepted
     authors: Moyano Moreno, Isabel
     title: 'Defining the Boundaries of Specialised Language: Inter-Annotator (Dis)Agreement in Terminological Annotation'
     venue: 'Revista de Lenguas para Fines Específicos'
@@ -27,6 +28,8 @@ sections:
     volume: '10'
     number: '2'
     pages: e6282
+    image: images/pubs/ijimai.png
+    image_caption: 'Fig. 3. Reduction of features across significance thresholds.'
     doi: 10.9781/ijimai.2026.6282
     url: https://doi.org/10.9781/ijimai.2026.6282
     tags:
@@ -36,7 +39,8 @@ sections:
 
   - id: moyano2027rilce
     type: paper
-    year: accepted, in press
+    year: 2026
+    status: in_press
     authors: Moyano Moreno, Isabel
     title: 'Extracción automática de terminología lingüística basada en un modelo de Reconocimiento de Entidades Nombradas (NER)'
     venue: 'RILCE: Revista de Filología Hispánica'
@@ -58,6 +62,8 @@ sections:
     number: '2'
     doi: 10.21814/lm.18.2.510
     url: https://doi.org/10.21814/lm.18.2.510
+    image: images/pubs/linguamatica.png
+    image_caption: 'Figura 2. Las tres leyes estadísticas (Zipf, Heaps y brevedad) sobre el corpus humano.'
     tags:
     - Stylometry
     - Quantitative Linguistics
@@ -73,6 +79,8 @@ sections:
     pages: 339–361
     doi: 10.25267/Pragmalinguistica.2023.i31.15
     url: https://doi.org/10.25267/Pragmalinguistica.2023.i31.15
+    image: images/pubs/pragmalinguistica.png
+    image_caption: 'Ficha terminológica de «estilo».'
     tags:
     - Stylometry
     - Terminology

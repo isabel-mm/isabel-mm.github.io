@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="page-head">
+  <h1>{{ .Title }}</h1>
+  <div class="actions"><a class="btn solid" href="{{ site.Params.cvPDF | relURL }}" download>{{ partial "icon.html" "download" }}{{ i18n "download_cv" }} (PDF)</a></div>
+</div>
+<div class="wrap page-body cv-body">
+  <section>{{ .Content }}</section>
+</div>
+{{ end }}

@@ -1,0 +1,25 @@
+{{- $it := .item }}
+{{- $link := cond (isset $it "doi") (printf "https://doi.org/%s" (string $it.doi)) ($it.url | default "") }}
+{{- $tbd := slice "TBD" "" }}
+<li class="pub{{ with $it.image }} has-fig{{ end }}">
+  <div>
+    <p class="p-t">{{ with $link }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $it.title }}</a>{{ else }}{{ $it.title }}{{ end }}</p>
+    {{- if and $.full $it.authors }}
+    <p class="p-a">{{ replace (htmlEscape $it.authors) "Moyano Moreno, Isabel" `<span class="me">Moyano Moreno, Isabel</span>` | safeHTML }}</p>
+    {{- end }}
+    <p class="p-v"><span class="kind">{{ i18n (printf "kind_%s" $.section) }}</span><em>{{ $it.venue }}</em>
+      {{- with $it.volume }}, {{ . }}{{ end }}
+      {{- with $it.number }}{{ if not (in $tbd .) }}{{ if $it.volume }}({{ . }}){{ else }}, {{ . }}{{ end }}{{ end }}{{ end }}
+      {{- if $.full }}{{ with $it.pages }}{{ if not (in $tbd .) }}, {{ . }}{{ end }}{{ end }}{{ with $it.publisher }} · {{ . }}{{ end }}{{ end }}
+      {{- with $it.status }} <span class="status">{{ i18n (printf "status_%s" .) }}</span>{{ end }}</p>
+    {{- if and $.full (or $it.doi $it.url) }}
+    <div class="p-links">
+      {{- with $it.doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">DOI</a>{{ end }}
+      {{- if and $it.url (not $it.doi) }}<a href="{{ $it.url }}" target="_blank" rel="noopener">Link</a>{{ end }}
+    </div>
+    {{- end }}
+  </div>
+  {{- with $it.image }}
+  <figure class="fig real" tabindex="0" role="button" aria-label="{{ i18n "zoom" }}"><img src="{{ . | relURL }}" alt="{{ $it.image_caption | default $it.title }}" data-caption="{{ $it.image_caption | default $it.title }}" loading="lazy"><figcaption>{{ i18n "fig" }}</figcaption></figure>
+  {{- end }}
+</li>

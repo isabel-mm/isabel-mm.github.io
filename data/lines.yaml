@@ -1,0 +1,22 @@
+# Líneas de investigación (portada). icon: nombre de un icono de layouts/partials/icon.html
+items:
+  - icon: search
+    tag: term-extraction
+    es: extracción automática de terminología
+    en: automatic term extraction
+  - icon: pen
+    tag: stylometry
+    es: estilometría y análisis de autoría
+    en: stylometry and authorship analysis
+  - icon: robot
+    tag: ai-detection
+    es: detección de textos generados por IA
+    en: detection of AI-generated text
+  - icon: book
+    tag: corpus
+    es: lingüística de corpus
+    en: corpus linguistics
+  - icon: bars
+    tag: lexicon
+    es: análisis computacional del léxico
+    en: computational lexical analysis

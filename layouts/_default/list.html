@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap page-body">
+  <section>
+    <ul class="timeline">
+      {{- range .Pages }}<li><p class="t-t"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p></li>{{ end }}
+    </ul>
+  </section>
+</div>
+{{ end }}

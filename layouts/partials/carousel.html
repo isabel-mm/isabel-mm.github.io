@@ -1,0 +1,11 @@
+{{- /* Carrusel con los recursos. Contexto: lista de páginas */ -}}
+<div class="carousel" aria-roledescription="carousel" aria-label="{{ i18n "resources_title" }}">
+  <div class="track" tabindex="0">
+    {{- range . }}{{ partial "resource-card.html" . }}{{ end }}
+  </div>
+  <div class="c-ctrl">
+    <button class="c-btn" type="button" data-dir="-1" aria-label="{{ i18n "prev" }}">{{ partial "icon.html" "left" }}</button>
+    <div class="dots" data-label="{{ i18n "go_to" }}"></div>
+    <button class="c-btn" type="button" data-dir="1" aria-label="{{ i18n "next" }}">{{ partial "icon.html" "right" }}</button>
+  </div>
+</div>

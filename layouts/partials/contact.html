@@ -1,0 +1,18 @@
+{{- $mail := site.Params.email }}
+<div class="contact">
+  <div class="contact-main">
+    <p class="side-k">{{ i18n "contact_label" }}</p>
+    <p class="contact-t">{{ i18n "contact_q" }}</p>
+    <div class="c-row">
+      <div class="mail">
+        <a class="mail-a" href="mailto:{{ $mail }}">{{ partial "icon.html" "mail" }}{{ $mail }}</a>
+        <button class="copy" type="button" data-copy="{{ $mail }}" data-done="{{ i18n "copied" }}" aria-label="{{ i18n "copy_mail" }}">{{ partial "icon.html" "copy" }}<span>{{ i18n "copy" }}</span></button>
+      </div>
+      <ul class="profiles">
+        {{- range site.Params.socials }}
+        <li><a href="{{ .url }}" target="_blank" rel="noopener" title="{{ .name }}" aria-label="{{ .name }}">{{ partial "icon.html" .icon }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+</div>

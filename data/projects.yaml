@@ -1,0 +1,43 @@
+# Proyectos de investigación. status: active | finished
+items:
+
+  - name: AUTOR-IA
+    years: 2026–2029
+    status: active
+    desc:
+      es: 'Autoría en textos humanos de origen robótico: identificación y análisis.'
+      en: 'Authorship in human texts of robotic origin: identification and analysis.'
+    tags:
+      es: [autoría, estilometría, detección de IA]
+      en: [authorship, stylometry, AI detection]
+    pi:
+      es: 'IPs: Ana María Fernández-Pampillón Cesteros y Marianela Fernández Trinidad · Ministerio de Ciencia e Innovación'
+      en: 'PIs: Ana María Fernández-Pampillón Cesteros & Marianela Fernández Trinidad · Spanish Ministry of Science and Innovation'
+
+  - name: TerlexWeb
+    years: 2023–2027
+    status: active
+    desc:
+      es: 'Lingüística digital aplicada a la terminología: un léxico relacional bilingüe de los usos terminológicos de la semántica léxica.'
+      en: 'Digital linguistics applied to terminology: a bilingual relational lexicon of the terminological uses of lexical semantics.'
+    tags:
+      es: [terminología, lexicología, humanidades digitales]
+      en: [terminology, lexicology, digital humanities]
+    pi:
+      es: 'IP: Miguel Casas Gómez · Ministerio de Ciencia e Innovación'
+      en: 'PI: Miguel Casas Gómez · Spanish Ministry of Science and Innovation'
+    url: https://ila.uca.es/proyectos/
+
+  - name: ROBOT-TALK
+    years: 2023–2026
+    status: finished
+    desc:
+      es: 'Reconocimiento del origen robótico de textos. Automatización de tareas y conocimiento lingüístico.'
+      en: 'Recognising the robotic origin of texts. Task automation and linguistic knowledge.'
+    tags:
+      es: [estilometría, detección de IA, PLN]
+      en: [stylometry, AI detection, NLP]
+    pi:
+      es: 'IPs: Ana María Fernández-Pampillón Cesteros y Marianela Fernández Trinidad · Ministerio de Ciencia e Innovación'
+      en: 'PIs: Ana María Fernández-Pampillón Cesteros & Marianela Fernández Trinidad · Spanish Ministry of Science and Innovation'
+    url: https://www.ucm.es/robottalk/

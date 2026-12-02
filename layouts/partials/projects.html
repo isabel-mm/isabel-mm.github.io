@@ -1,0 +1,13 @@
+{{- $lang := site.Language.Lang }}
+<div class="projects">
+  {{- range site.Data.projects.items }}
+  {{- $done := eq .status "finished" }}
+  <article class="project{{ if $done }} past{{ end }}">
+    <div class="project-top"><span class="yr">{{ .years }}</span><span class="live{{ if $done }} done{{ end }}">{{ i18n (cond $done "finished" "active") }}</span></div>
+    <h3>{{ .name }}</h3>
+    <p class="desc">{{ index .desc $lang }}</p>
+    <div class="tags">{{ range index .tags $lang }}<span>{{ . }}</span>{{ end }}</div>
+    <p class="ip">{{ index .pi $lang }}{{ with .url }} · <a class="more-l" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "more_info" }}</a>{{ end }}</p>
+  </article>
+  {{- end }}
+</div>

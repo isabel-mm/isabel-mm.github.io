@@ -1,0 +1,77 @@
+{{ define "main" }}
+{{- $lang := site.Language.Lang }}
+<div class="hero">
+  <div class="portrait"><img src="{{ "images/me.png" | relURL }}" alt="Isabel Moyano-Moreno"></div>
+  <div>
+    <p class="kicker">{{ i18n "kicker" }}</p>
+    <h1>Isabel Moyano-Moreno</h1>
+    <p class="tagline">{{ i18n "tagline" }}</p>
+    <p class="role">{{ i18n "role" | safeHTML }}</p>
+    <ul class="chips">
+      <li><a class="cv" href="{{ site.Params.cvPDF | relURL }}" download>{{ partial "icon.html" "download" }}{{ i18n "download_cv" }}</a></li>
+      <li><a class="ic" href="mailto:{{ site.Params.email }}" title="Email" aria-label="Email">{{ partial "icon.html" "mail" }}</a></li>
+      {{- range site.Params.socials }}
+      <li><a class="ic" href="{{ .url }}" target="_blank" rel="noopener" title="{{ .name }}" aria-label="{{ .name }}">{{ partial "icon.html" .icon }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="sobre-mi">
+    <div class="sec-h"><h2><span>{{ i18n "about_title" }}</span></h2></div>
+    <div class="about">
+      <div>
+        <p class="side-k">{{ i18n "about_label" }}</p>
+        {{ .Content }}
+      </div>
+      <div class="side">
+        <p class="side-k">{{ i18n "lines_label" }}</p>
+        <ul class="lines">
+          {{- range site.Data.lines.items }}
+          <li class="line"><span class="line-i">{{ partial "icon.html" .icon }}</span><h3>{{ index . $lang }}</h3><code>#{{ .tag }}</code></li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {{- with site.GetPage "/research" }}
+  <section id="pub">
+    <div class="sec-h"><h2><span>{{ i18n "recent_pubs" }}</span></h2><a class="all" href="{{ .RelPermalink }}">{{ i18n "see_all" }}</a></div>
+    {{- range where site.Data.research.sections "id" "journal_articles" }}
+      {{ partial "pubs-by-year.html" (dict "items" .items "section" .id "full" false) }}
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- with site.GetPage "/resources-tools" }}
+  <section id="recursos">
+    <div class="sec-h"><h2><span>{{ i18n "resources_title" }}</span></h2><a class="all" href="{{ .RelPermalink }}">{{ i18n "see_all" }}</a></div>
+    {{ partial "carousel.html" .RegularPages.ByWeight }}
+  </section>
+  {{- end }}
+
+  {{- with site.GetPage "/talks" }}
+  <section id="charlas">
+    <div class="sec-h"><h2><span>{{ i18n "talks_title" }}</span></h2><a class="all" href="{{ .RelPermalink }}">{{ i18n "see_all" }}</a></div>
+    <ol class="timeline">
+      {{- range first 3 (sort site.Data.conferences.items "year" "desc") }}
+        {{ partial "talk-item.html" (dict "item" . "full" false) }}
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  <section id="proyectos">
+    <div class="sec-h"><h2><span>{{ i18n "projects_title" }}</span></h2></div>
+    {{ partial "projects.html" . }}
+  </section>
+
+  <section id="contacto">
+    <div class="sec-h"><h2><span>{{ i18n "contact_title" }}</span></h2></div>
+    {{ partial "contact.html" . }}
+  </section>
+</div>
+{{ end }}

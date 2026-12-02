@@ -1,0 +1,13 @@
+{{- /* Conferencia en la línea de tiempo. Parámetros: item, full */ -}}
+{{- $it := .item }}
+<li>
+  <p class="t-meta">{{ $it.year }}{{ with $it.location }} · {{ index (split . ",") 0 }}{{ end }}</p>
+  <p class="t-t">{{ $it.title }}</p>
+  {{- if and $.full $it.authors }}
+  <p class="t-a">{{ replace (htmlEscape $it.authors) "Moyano Moreno, Isabel" `<span class="me">Moyano Moreno, Isabel</span>` | safeHTML }}</p>
+  {{- end }}
+  <p class="t-v">{{ $it.venue }}</p>
+  {{- if and $.full $it.url }}
+  <div class="p-links"><a href="{{ $it.url }}" target="_blank" rel="noopener">{{ i18n "abstract" }}</a></div>
+  {{- end }}
+</li>

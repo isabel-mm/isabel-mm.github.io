@@ -1,82 +1,15 @@
 {{ define "main" }}
-
-{{ with .Content }}
-  <div class="section-intro">
-    {{ . }}
-  </div>
-{{ end }}
-
-{{ $data := site.Data.research }}
-{{ $icons := dict
-  "journal_articles" "fa-newspaper"
-  "reviews"          "fa-pen"
-  "book_chapters"    "fa-book"
-  "theses"           "fa-folder-open"
-  "datasets_tools"   "fa-database"
-}}
-
-{{ range $i, $section := $data.sections }}
-  {{ $icon := index $icons $section.id | default "fa-file-alt" }}
-  {{ $count := len $section.items }}
-
-  <details class="edu-section"{{ if eq $i 0 }} open{{ end }}>
-    <summary class="edu-section__title">
-      <span class="edu-section__icon"><i class="fas {{ $icon }}"></i></span>
-      <span class="edu-section__label">{{ i18n (printf "research_%s" $section.id) | default $section.title }}</span>
-      <span class="edu-section__count">{{ $count }}</span>
-    </summary>
-    <div class="edu-section__content">
-
-      {{ range sort $section.items "year" "desc" }}
-        {{ $doi := .doi }}
-        {{ $url := .url }}
-
-        <div class="pub-item">
-
-          <div class="pub-header">
-            {{ with .year }}<span class="pub-year">{{ . }}</span>{{ end }}
-          </div>
-
-          {{ with .title }}
-            <div class="pub-title">{{ . }}</div>
-          {{ end }}
-
-          {{ with .authors }}
-            <div class="pub-authors">{{ . }}</div>
-          {{ end }}
-
-          <div class="pub-venue">
-            {{ .venue }}
-            {{- with .volume }}, {{ . }}{{ end }}
-            {{- with .number }} ({{ . }}){{ end }}
-            {{- with .pages }}, {{ . }}{{ end }}
-            {{- with .publisher }} · {{ . }}{{ end }}
-          </div>
-
-          {{ with .tags }}
-            <div class="pub-tags">
-              {{ range . }}
-              <span class="pub-tag">{{ . }}</span>
-              {{ end }}
-            </div>
-          {{ end }}
-
-          {{ if or $doi $url }}
-            <div class="pub-links">
-              {{ with $doi }}
-                <a href="https://doi.org/{{ . }}" target="_blank" rel="noopener" class="pub-link-arrow"><strong>DOI</strong></a>
-              {{ end }}
-              {{ if and $url (not $doi) }}
-                <a href="{{ $url }}" target="_blank" rel="noopener" class="pub-link-arrow"><strong>Link</strong></a>
-              {{ end }}
-            </div>
-          {{ end }}
-
-        </div>
-      {{ end }}
-
-    </div>
-  </details>
-{{ end }}
-
+<div class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{- with .Content }}<div class="page-intro">{{ . }}</div>{{ end }}
+  <div class="actions"><a class="btn" href="{{ "files/publications.bib" | relURL }}" download>{{ partial "icon.html" "download" }}{{ i18n "download_bib" }}</a></div>
+</div>
+<div class="wrap page-body">
+  {{- range site.Data.research.sections }}
+  <section class="pub-group" id="{{ .id }}">
+    <div class="sec-h"><h2><span>{{ i18n (printf "research_%s" .id) | default .title }}</span></h2><span class="count all">{{ len .items }}</span></div>
+    {{ partial "pubs-by-year.html" (dict "items" .items "section" .id "full" true) }}
+  </section>
+  {{- end }}
+</div>
 {{ end }}

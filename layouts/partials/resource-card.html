@@ -1,0 +1,30 @@
+{{- /* Tarjeta de recurso con vista previa. Contexto: la página del recurso */ -}}
+{{- $es := eq site.Language.Lang "es" }}
+{{- $host := "" }}{{ with .Params.link }}{{ $host = replaceRE `^https?://` "" . | strings.TrimSuffix "/" }}{{ end }}
+<article class="slide">
+  <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>{{ if eq .Params.preview_kind "terminal" }}terminal — {{ lower .Title }}{{ else }}{{ $host }}{{ end }}</span></div>
+    {{- if eq .Params.preview_kind "terminal" }}
+    <div class="term" aria-hidden="true">
+      <span class="ln"><span class="p">$</span> {{ lower .Title }}</span>
+      <span class="ln c"># {{ if $es }}corpus especializado{{ else }}specialised corpus{{ end }}</span>
+      <span class="ln"><span class="g">→</span> {{ if $es }}construir y limpiar{{ else }}build &amp; clean{{ end }}</span>
+      <span class="ln"><span class="g">→</span> {{ if $es }}extraer candidatos terminológicos{{ else }}extract term candidates{{ end }}</span>
+      <span class="ln"><span class="g">→</span> {{ if $es }}evaluar extracción y corpus{{ else }}evaluate extraction &amp; corpus{{ end }}</span>
+      <span class="ln"><span class="p">$</span> <span style="background:#d08fcc">&nbsp;</span></span>
+    </div>
+    {{- else if eq .Params.preview_kind "glossary" }}
+    <div class="gloss" aria-hidden="true">
+      <div class="gl"><em>es · en</em><b>concordancia / concordance</b><p>{{ if $es }}Apariciones de una palabra con su contexto inmediato.{{ else }}Occurrences of a word shown in their immediate context.{{ end }}</p></div>
+      <div class="gl"><em>es · en</em><b>colocación / collocation</b><p>{{ if $es }}Palabras que coaparecen con frecuencia significativa.{{ else }}Words that co-occur with significant frequency.{{ end }}</p></div>
+    </div>
+    {{- else if .Params.preview }}
+    <div class="win-shot"><img src="{{ .Params.preview | relURL }}" alt="" loading="lazy"></div>
+    {{- end }}
+  </div>
+  <div class="panel-b">
+    <h3>{{ .Title }}</h3>
+    {{- with .Params.description }}<p>{{ . }}</p>{{ end }}
+    {{- with .Params.label }}<div class="tags"><span>{{ . }}</span></div>{{ end }}
+    {{- with .Params.link }}<a class="go" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "open" }} →</a>{{ end }}
+  </div>
+</article>

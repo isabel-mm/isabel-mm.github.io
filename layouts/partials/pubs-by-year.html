@@ -1,0 +1,17 @@
+{{- /*
+  Lista de publicaciones agrupada por año.
+  Parámetros: items (lista de data/research.yaml), section (id de la sección), full (bool: autores y enlaces)
+*/ -}}
+{{- $items := .items }}
+{{- $years := slice }}
+{{- range $items }}{{ $years = $years | append .year }}{{ end }}
+{{- $years = sort (uniq $years) "value" "desc" }}
+<div class="pubs">
+  {{- range $y := $years }}
+  <div class="pyear"><p class="y">{{ $y }}</p><ul>
+    {{- range where $items "year" $y }}
+      {{ partial "pub-item.html" (dict "item" . "section" $.section "full" $.full) }}
+    {{- end }}
+  </ul></div>
+  {{- end }}
+</div>

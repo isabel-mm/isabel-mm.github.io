@@ -1,50 +1,50 @@
 baseURL: "https://isabel-mm.github.io/"
 defaultContentLanguage: en
 defaultContentLanguageInSubdir: false
-languageCode: "en"
-title: "Isabel Moyano"
-theme: "terminal"
+title: "Isabel Moyano-Moreno"
 enableRobotsTXT: true
-# Force rebuild
+
+# El diseño («Malva») vive en layouts/ y assets/; ya no se usa el tema terminal.
+disableKinds: ["taxonomy", "term", "rss"]
 
 languages:
   en:
+    languageCode: "en"
     languageName: "EN"
     weight: 1
+    params:
+      description: "Lecturer in General Linguistics at the University of Cádiz. Language technologies, computational terminology, stylometry and corpus linguistics."
+    menus:
+      main:
+        - { identifier: research, name: "Publications", url: "/research/", weight: 10 }
+        - { identifier: resources, name: "Resources", url: "/resources-tools/", weight: 20 }
+        - { identifier: talks, name: "Talks", url: "/talks/", weight: 30 }
+        - { identifier: projects, name: "Projects", url: "/projects/", weight: 40 }
+        - { identifier: cv, name: "CV", url: "/cv/", weight: 50 }
+        - { identifier: contact, name: "Contact", url: "/contact/", weight: 60 }
   es:
+    languageCode: "es"
     languageName: "ES"
     weight: 2
-
-menu:
-  main:
-    - identifier: cv
-      name: "CV"
-      url: "/cv/"
-      weight: 15
-    - identifier: research
-      name: "Research"
-      url: "/research/"
-      weight: 20
-    - identifier: talks
-      name: "Conferences & talks"
-      url: "/talks/"
-      weight: 22
-    - identifier: resources-tools
-      name: "Resources & tools"
-      url: "/resources-tools/"
-      weight: 25
-    - identifier: projects
-      name: "Projects"
-      url: "/projects/"
-      weight: 30
+    params:
+      description: "Profesora de Lingüística General en la Universidad de Cádiz. Tecnologías del lenguaje, terminología computacional, estilometría y lingüística de corpus."
+    menus:
+      main:
+        - { identifier: research, name: "Publicaciones", url: "/research/", weight: 10 }
+        - { identifier: resources, name: "Recursos", url: "/resources-tools/", weight: 20 }
+        - { identifier: talks, name: "Conferencias", url: "/talks/", weight: 30 }
+        - { identifier: projects, name: "Proyectos", url: "/projects/", weight: 40 }
+        - { identifier: cv, name: "CV", url: "/cv/", weight: 50 }
+        - { identifier: contact, name: "Contacto", url: "/contact/", weight: 60 }
 
 params:
-  description: "PhD Fellow (FPU) in Linguistics. Computational linguistics, terminology, stylometry and corpus linguistics."
-  logo:
-    logoText: "Isabel Moyano"
-  theme:
-    disableThemeToggle: false
-    defaultTheme: "light"
+  email: "isabel.moyano@uca.es"
+  cvPDF: "cv/cv-isabelmoyano.pdf"
+  socials:
+    - { name: "Google Scholar", icon: scholar, url: "https://scholar.google.com/citations?user=B9Q0w-kAAAAJ&hl=es&oi=ao" }
+    - { name: "ORCID", icon: orcid, url: "https://orcid.org/0000-0003-4284-8897" }
+    - { name: "GitHub", icon: github, url: "https://github.com/isabel-mm" }
+    - { name: "LinkedIn", icon: linkedin, url: "https://www.linkedin.com/in/isabel-moyano-moreno-62619a1bb/" }
 
 markup:
   goldmark:
