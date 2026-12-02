@@ -1,4 +1,5 @@
 ---
+aliases: ["/es/contact/"]
 title: "Contacto"
 ---
 

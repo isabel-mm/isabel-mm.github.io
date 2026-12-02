@@ -1,4 +1,5 @@
 ---
+aliases: ["/es/"]
 title: "Inicio"
 ---
 

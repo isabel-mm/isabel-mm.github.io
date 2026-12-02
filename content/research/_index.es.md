@@ -1,4 +1,5 @@
 ---
+aliases: ["/es/research/"]
 title: "Publicaciones"
 ---
 

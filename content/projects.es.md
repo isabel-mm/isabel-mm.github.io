@@ -1,4 +1,5 @@
 ---
+aliases: ["/es/projects/"]
 title: "Proyectos"
 ---
 

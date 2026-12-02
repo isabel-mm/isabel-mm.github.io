@@ -1,4 +1,5 @@
 ---
+aliases: ["/es/resources-tools/"]
 title: "Recursos y herramientas"
 ---
 

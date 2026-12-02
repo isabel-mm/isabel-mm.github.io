@@ -4,6 +4,7 @@
     <nav aria-label="{{ site.Title }}">
       <ul class="nav">
         {{- $here := .RelPermalink }}
+        <li><a class="home" href="{{ site.Home.RelPermalink }}" title="{{ i18n "home" }}" aria-label="{{ i18n "home" }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ partial "icon.html" "home" }}</a></li>
         {{- range site.Menus.main }}
           {{- $url := .URL | relLangURL }}
           <li><a href="{{ $url }}"{{ if strings.HasPrefix $here $url }} aria-current="page"{{ end }}>{{ .Name }}</a></li>

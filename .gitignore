@@ -1,2 +1,5 @@
 .DS_Store
 LaTeX_CV/
+public/
+resources/
+.hugo_build.lock

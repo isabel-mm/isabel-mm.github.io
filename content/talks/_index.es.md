@@ -1,4 +1,5 @@
 ---
+aliases: ["/es/talks/"]
 title: "Conferencias y charlas"
 ---
 

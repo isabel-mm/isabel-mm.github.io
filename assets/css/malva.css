@@ -321,3 +321,6 @@ main { display: block; }
 .page-body .sec-h .count { margin-left: auto; }
 .go.soon { background: var(--accent-soft); color: var(--accent-ink); cursor: default; font-family: var(--mono); font-size: .75rem; }
 .go.soon:hover { background: var(--accent-soft); gap: .4rem; }
+.nav a.home { display: inline-flex; align-items: center; padding: .2rem 0; }
+.nav a.home svg { width: 1.15rem; height: 1.15rem; }
+.nav a.home:hover, .nav a.home[aria-current="page"] { color: var(--accent); }
