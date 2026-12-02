@@ -17,7 +17,7 @@ hideTitle: true
     <span class="edu-year">2021 – actualidad</span>
   </div>
   <p class="edu-institution">Universidad de Cádiz</p>
-  <p class="edu-thesis">Tesis doctoral: <em>Terminología y Lingüística Computacional: Extracción semi-automática bilingüe español-inglés de los usos terminológicos de la Lingüística de corpus</em></p>
+  <p class="edu-thesis">Tesis doctoral: <em>Modelo teórico-computacional para la extracción automática de términos: una aproximación desde las tecnologías del lenguaje</em></p>
   <p class="edu-meta">Dirección: Dr. Miguel Casas Gómez · Dr. Mario Crespo Miguel · Contrato predoctoral FPU (Ministerio de Universidades)</p>
 </div>
 
